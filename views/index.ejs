@@ -3,23 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/styles/styles.css"> 
     <title>Document</title>
   </head>
   <body>
-    <form action="/" method="get">
+    <form class="weather-app" action="/" method="get">
       <h1>Weather App</h1>
-      <input type="text" name="name" placeholder="Enter a city" required />
-      <input type="submit" value="Get Weather" />
+      <input class="city-input" type="text" name="name" placeholder="Enter a city" required />
+      <input class="btn" type="submit" value="Get Weather" />
+      <% if (content) { %>
+          <% if ( content.error) { %>
+              <h2>Error: <%= content.error %></h2>
+          <% } else { %>
+            <div class="weather-info">
+              <h2><%= content.city %>, <%= content.country %></h2>
+              <p class="temp">Temperature: <%= content.temperature%> °C</p>
+              <p class="desc">Weather: <%= content.description%></p>
+            </div>
+          <% } %>
+      <% } %>
     </form> 
 
-    <% if (content) { %>
-        <% if ( content.error) { %>
-            <h2>Error: <%= content.error %></h2>
-        <% } else { %>
-            <h2><%= content.city %>, <%= content.country %></h2>
-            <p>Temperature: <%= content.temperature%> °C</p>
-            <p>Weather: <%= content.description%></p>
-        <% } %>
-    <% } %>
   </body>
 </html>
